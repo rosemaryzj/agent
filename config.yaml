@@ -1,0 +1,68 @@
+# 智能体配置文件
+# 复制此文件为 config.local.yaml 并修改你的配置
+
+# 通义千问配置
+qwen_config:
+  api_key: "xxxxx" # 在这里填入你的DashScope API密钥
+  model_name: "qwen-plus" # 可选: qwen-turbo, qwen-plus, qwen-max
+  max_tokens: 2000
+  temperature: 0.7
+  top_p: 0.8
+
+# 数据库配置
+database_config:
+  # 数据库类型: memory (内存) 或 mysql (MySQL数据库)
+  type: "mysql"
+  
+  # MySQL配置
+  mysql:
+    host: "localhost"
+    port: 3306
+    username: "root"
+    password: "89054679zj"
+    database: "chain"
+    charset: "utf8mb4"
+    pool_size: 10
+    max_overflow: 20
+    pool_timeout: 30
+    pool_recycle: 3600
+    echo: false  # 设置为true可以看到SQL日志
+
+# 记忆配置
+memory_config:
+  # 短期记忆配置
+  short_term_max_size: 1000
+  short_term_ttl_hours: 24
+
+  # 长期记忆配置
+  vector_db_type: "memory" # 可选: chroma, faiss, memory
+  vector_db_path: "./data/vector_db"
+
+  # 管理策略配置
+  cleanup_threshold: 800
+  promotion_threshold: 0.7
+  auto_cleanup_enabled: true
+  cleanup_interval_hours: 6
+  similarity_threshold: 0.8
+  merge_similar_memories: true
+  
+  # 数据库记忆配置
+  max_memories_per_session: 1000
+  memory_cleanup_days: 30
+
+# 工具配置
+tool_config:
+  enabled_tools: ["web_search", "file_reader", "file_writer"]
+  tool_timeout: 30
+  max_retries: 3
+
+# 日志配置
+logging_config:
+  level: "INFO"
+  file_path: "./logs/agent.log"
+  max_file_size: "10MB"
+  backup_count: 5
+
+# API配置
+api_host: "0.0.0.0"
+api_port: 8000
